@@ -14,9 +14,13 @@ Du arbeitest im Ordner `app/` und schreibst dort:
 - `index.html` – Struktur der Seite
 - `style.css` – Layout und Farben
 - `script.js` – Logik und Daten laden
-- `data.json` *(ab Tag 2)* – Initial-Seed
+- `data.json` *(ab Tag 2)* – Datei-Fallback mit Objekt und `items`
 
-Alles andere in diesem Repo lässt du in Ruhe.
+Diese Produktdateien legst du im Lernweg **selbst an**; sie sind
+nicht vorgefüllt. Für die unabhängigen Übungen legst du zusätzlich
+`uebungen/tag-1/`, `uebungen/tag-2/`, `uebungen/tag-3/` an.
+Git speichert keine leeren Ordner. Übungsdaten bleiben lokal im
+jeweiligen Übungsordner, getrennt von `app/`.
 
 ## Setup (einmalig)
 
@@ -34,23 +38,26 @@ Falls du das noch nicht gemacht hast:
    cd ae-raumklima-bootcamp-codebase
    code .
    ```
-4. **Live Server starten:** Rechtsklick auf `app/index.html` →
+4. **Arbeitsbranch einmal anlegen:** `git switch -c my-dashboard`
+   (falls du noch keinen hast; denselben Branch über die Woche nutzen).
+5. **Datei anlegen:** `app/index.html` gemäss Lernleitfaden erstellen.
+6. **Live Server starten:** Rechtsklick auf `app/index.html` →
    **Open with Live Server** (Extension installieren falls nötig)
 
-Du brauchst nur **drei** Git-Befehle:
+Danach nutzt du diese Git-Befehle:
 
 ```bash
 git add .                    # Änderungen vormerken
 git commit -m "Was ich gemacht habe"   # Commit erstellen
-git push                     # Auf deinen Fork hochladen
+git push -u origin my-dashboard  # Beim ersten Push, danach: git push
 ```
 
-Mehr brauchst du nicht. Keine Pull Requests, kein Branch-Workflow.
-Du arbeitest direkt auf `main` in deinem Fork.
+Keine Pull Requests, kein Branch pro Tag. Du arbeitest allein
+auf deinem einen Arbeitsbranch im Fork, wie im aktuellen Lernleitfaden.
 
 ## Wann bist du fertig?
 
-Nach Tag 5 (Donnerstag) hast du eine funktionierende App. Der
+Nach Tag 5 hast du eine funktionierende App. Der
 Trainer schaut in alle Forks rein. Keine Bewertung – nur eine
 gemeinsame Demo am Ende der Woche.
 
@@ -72,10 +79,11 @@ Mitlernenden Code abschreiben (Einzelarbeit).
 
 | Pfad | Zweck |
 |------|-------|
-| `app/` | **Hier arbeitest du.** Enthält `index.html`, `style.css`, `script.js`, `data.json` und Notizen. |
+| `app/` | **Hauptprojekt.** Enthält zunächst Hinweise; Produktdateien `index.html`, `style.css`, `script.js`, `data.json` legst du selbst an. |
+| `uebungen/tag-1/` bis `tag-3/` | **Selbst anlegen.** Eigenständige Übungsdateien, keine Skeletons. |
 | `app/QUELLEN.md` | **Lies das zuerst.** W3Schools-Links + KI-Verbot. |
 | `app/README.md` | Setup deines `app/`-Ordners im Detail. |
-| `app/snapshot-strategie.md` | Wie dein Code mit dem Backend funktioniert (Snapshot-Fallback). |
+| `app/snapshot-strategie.md` | Kurze Notiz zum aktuellen zweistufigen Datei-Fallback. |
 | `CODE_OF_CONDUCT.md` | Verhaltensregeln (auch im Lernleitfaden). |
 | `README.md` | Diese Datei. |
 

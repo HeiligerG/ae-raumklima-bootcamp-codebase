@@ -15,14 +15,17 @@
 | Datei | Wofür | Wann |
 |---|---|---|
 | `index.html` | Struktur und Inhalt | Tag 1 anlegen |
-| `style.css` | Aussehen und Layout | Tag 1 erweitern |
-| `script.js` | Logik und Daten laden | Ab Tag 2 |
-| `data.json` | Initial-Seed (Fallback Stufe 3) | Tag 2 anlegen |
+| `style.css` | Aussehen und Layout | Tag 1 anlegen |
+| `script.js` | Werte/Verlauf, später Daten laden | Tag 1 anlegen |
+| `data.json` | Datei-Fallback (Stufe 2, Objekt mit `items`) | Tag 2 anlegen |
 | `QUELLEN.md` | W3Schools-Links + KI-Verbot | Tag 1 lesen |
-| `snapshot-strategie.md` | Wie dein Code mit dem Backend funktioniert | Ab Tag 3 lesen |
+| `snapshot-strategie.md` | Kurzfassung des aktuellen Datei-Fallbacks | Ab Tag 2/3 nachschlagen |
 
-**Du berührst KEINE anderen Dateien in diesem Repo.** Nur `app/`
-ist dein Workspace.
+`app/` ist dein **Hauptprojekt**. HTML, CSS, JS und JSON sind
+noch keine fertigen Produktdateien, sondern werden im Lernweg
+selbst angelegt. Zusätzlich legst du für die Übungen die Ordner
+`uebungen/tag-1/` bis `tag-3/` im Fork an. Sie sind eigenständig;
+ihre flache `data.json` liegt jeweils neben der Übungs-HTML.
 
 ## Setup (einmalig)
 
@@ -33,8 +36,9 @@ Falls noch nicht gemacht:
    code app/
    ```
 2. **Live Server Extension** installieren (in VS Code)
-3. **Rechtsklick auf `index.html`** → **Open with Live Server**
-4. Der Browser öffnet sich automatisch
+3. **`index.html` selbst anlegen** (Projekt Tag 1), falls noch nicht vorhanden
+4. **Rechtsklick auf `index.html`** → **Open with Live Server**
+5. Der Browser öffnet sich automatisch
 
 ## Datenquelle
 
@@ -45,18 +49,27 @@ Tag 3 vom Trainer.
 ```javascript
 // In script.js, ganz oben:
 const API_BASE = 'http://<vom-trainer-bekanntgegeben>:8080/api/v1';
-let currentSerial = 'SN12345';   // Demo-Seriennummer
+// Demo-Seriennummer im Tag-3-Beispiel: DEMO-001, mit Trainer abgleichen.
 ```
 
-### Drei-Stufen-Fallback (ab Tag 3)
+### Zwei-Stufen-Fallback
 
 1. **API** (SuvaSense-Backend, wenn verfügbar)
-2. **LocalStorage** (Snapshot vom letzten API-Call)
-3. **`data.json`** (Initial-Seed, falls weder API noch Snapshot)
+2. **`data.json`** (lokale Demo-Datei bei API-Fehlern, auch beim Erststart)
 
-Details: [snapshot-strategie.md](snapshot-strategie.md)
+Beide Antworten sind Objekte mit `items`; `getBundles` gibt
+direkt `data.items` zurück. Kein `localStorage` im Pflichtpfad,
+keine Garantie für vollständigen Offlinebetrieb: Live Server
+und Datei müssen erreichbar bleiben.
 
-## Workflow (alle 5 Tage)
+Aktuelle Details: [Datei-Fallback im Lernleitfaden](https://heiligerg.github.io/ae-raumklima-bootcamp/projekt/fallback-strategie/).
+Die lokale [Fallback-Notiz](snapshot-strategie.md) fasst diesen Datenweg zusammen.
+
+## Workflow
+
+Einmal einen Arbeitsbranch anlegen (`git switch -c my-dashboard`),
+falls noch keiner besteht. Denselben Branch über die Woche nutzen;
+kein Branch pro Tag und keine PR-Pflicht.
 
 1. **Theorie lesen** im [Lernleitfaden](https://heiligerg.github.io/ae-raumklima-bootcamp/)
 2. **Übung durcharbeiten** (Schritt für Schritt, Beispiel-Code abtippen)
@@ -65,16 +78,18 @@ Details: [snapshot-strategie.md](snapshot-strategie.md)
    ```bash
    git add .
    git commit -m "Tag X: Was ich gebaut habe"
-   git push
+   git push -u origin my-dashboard  # erster Push, später git push
    ```
 5. **Im Lernleitfaden Self-Check** machen am Tagesende
+
+Diese Abfolge gilt für Tag 1–3; Tag 4 bleibt frei, Tag 5 ist Demo/Abschluss.
 
 ## Was du NICHT tust
 
 - ❌ **Andere Repos klonen** – du brauchst nur diesen Fork
-- ❌ **Andere Ordner berühren** – nur `app/`
+- ❌ **Übung und Hauptprojekt vermischen** – Übungen in `uebungen/`, Projekt in `app/`
 - ❌ **KI-Tools verwenden** – siehe [QUELLEN.md](QUELLEN.md)
-- ❌ **Branch-Workflow** – du arbeitest direkt auf `main`
+- ❌ **Tägliche neue Branches** – ein einfacher Arbeitsbranch reicht
 - ❌ **Pull Requests** – du brauchst keinen Reviewer
 - ❌ **Code von Mitlernenden kopieren** – Einzelarbeit!
 
@@ -90,7 +105,7 @@ In dieser Reihenfolge:
 ## Wichtige Links
 
 - [QUELLEN.md](QUELLEN.md) – W3Schools + KI-Verbot
-- [snapshot-strategie.md](snapshot-strategie.md) – Wie dein Code mit dem Backend funktioniert
+- [Datei-Fallback](https://heiligerg.github.io/ae-raumklima-bootcamp/projekt/fallback-strategie/) – aktueller Datenweg
 - [Lernleitfaden online](https://heiligerg.github.io/ae-raumklima-bootcamp/) – Theorie, Übungen, Projekte
 
 !!! tip "Tag 1: Klein anfangen"

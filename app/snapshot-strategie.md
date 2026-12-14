@@ -1,53 +1,56 @@
-# Snapshot-Strategie (Notiz für Lernende)
+# Datei-Fallback (Notiz für Lernende)
 
-Diese Notiz fasst die Snapshot-Strategie aus
-[Tag 3: Integration](https://ae-raumklima-bootcamp.readthedocs.io/tag-3/integration/)
-nochmals in Kurzform zusammen – direkt im App-Workspace, damit du sie
-beim Coden griffbereit hast.
+Diese Notiz fasst den Datenweg aus
+[Tag 3: Integration](https://heiligerg.github.io/ae-raumklima-bootcamp/tag-3/integration/)
+zusammen. Der Dateiname bleibt erhalten; im aktuellen Pflichtumfang
+gibt es keinen gespeicherten `localStorage`-Snapshot.
 
-## Dreistufige Fallback-Reihenfolge
+## Zwei Stufen
 
-Deine App versucht, Daten zu holen, in dieser Reihenfolge:
+1. **API:** Messwerte von der mit dem Trainer vereinbarten Plattform laden.
+2. **Datei:** Bei API-Fehlern `data.json` neben deiner `index.html` laden.
 
-1. **Live-API:** `GET http://<vom-trainer>:8080/api/v1/sensors/<serial>/readings`
-2. **Snapshot:** `localStorage.getItem('snapshot:<serial>')`
-3. **Initial-Seed:** `fetch('data.json')` (im selben `app/`-Ordner)
+Die Datei enthält vorbereitete Demo-Daten, nicht automatisch die zuletzt
+gesehenen Live-Werte. Die App schreibt erfolgreiche API-Antworten nicht
+in diese Datei zurück.
 
-Bei Erfolg schreibt die App die Live-Daten automatisch zurück in den
-Snapshot – so bleibt der Fallback immer frisch.
+## Gleiches Format für API und Hauptprojekt
 
-## Konfiguration
+Beide Antworten sind Objekte mit einer Liste unter `items`.
+`getBundles(serial)` gibt in beiden Fällen `data.items` zurück.
+Eine Messung enthält:
 
-Zuoberst in `script.js`:
+- `recorded_at`: Zeitstempel des Datenstands;
+- `readings.bme680.temp_c`: Temperatur in °C;
+- `readings.bme680.hum_pct`: Luftfeuchtigkeit in Prozent.
 
-```javascript
-const API_BASE = 'http://<vom-trainer-bekanntgegeben>:8080/api/v1';
-let currentSerial = 'SN12345';          // Demo-Seriennummer vom Trainer
-```
+Die eigenständigen Übungen können einfachere flache Beispieldaten
+verwenden. Kopiere sie nicht ungeprüft als Hauptprojekt-Datei.
 
-Die exakten Werte bekommst du am Tag 3 vom Trainer.
+## Plattform und Demo auswählen
 
-## Warum das wichtig ist
+Die vollständige Basisadresse erhältst du vom Trainer, beispielsweise
+`http://<host>:8080/api/v1`. Auf deinem Laptop bezeichnet `localhost`
+deinen eigenen Rechner, nicht die entfernte Plattform.
 
-- **WLAN fällt aus:** App bleibt funktional mit Snapshot
-- **Backend ist kurz down:** App zeigt letzte gesehene Werte
-- **Erste Anmeldung ohne API:** Initial-Seed fängt dich auf
+Die Tag-3-Anleitung verwendet `DEMO-001` als Beispiel. Gleiche die
+Seriennummer mit dem Trainer ab und passe alle dort genannten Stellen
+gemeinsam an. Beim Datei-Fallback zeigt die Auswahl den Demo-/Dateieintrag:
+Dateidaten dürfen nicht als Messwerte eines anderen Sensors erscheinen.
 
-Der Snapshot wird **pro Sensor separat** gehalten (`snapshot:SN12345`,
-`snapshot:SN67890`, …). So bleiben mehrere Sensoren unabhängig.
+## Fallback prüfen
 
-## Manueller Reset
+Lasse den lokalen Live Server und `data.json` erreichbar. Blockiere nur
+die API-Anfragen oder verwende vorübergehend die falsche API-Adresse aus
+der Tag-3-Testanleitung. Prüfe sowohl den Ausfall nach einem Live-Lauf
+als auch einen frischen App-Start ohne geladene Sensorliste.
 
-Falls der Snapshot alte/falsche Werte zeigt, in der DevTools-Konsole:
+Erwartet: Demo-Dateidaten, passender Auswahleintrag und eine Warnung in
+der Konsole. Stelle danach die richtige API-Adresse beziehungsweise
+die Anfragefreigabe wieder her. Vollständiger Browser-Offline-Modus
+ist kein verlässlicher Test, weil er auch den Dateiabruf blockieren kann.
 
-```javascript
-localStorage.removeItem('snapshot:SN12345');
-location.reload();
-```
+## Weiterführende Anleitung
 
-## Bezug zur API
-
-Vollständiger Datenvertrag im Schwester-Repo:
-- [API-Vertrag](https://ae-raumklima-bootcamp.readthedocs.io/projekt/api-vertrag/)
-- [Ingest-Vertrag (MQTT)](https://ae-raumklima-bootcamp.readthedocs.io/projekt/ingest-vertrag/)
-- [Architektur](https://ae-raumklima-bootcamp.readthedocs.io/projekt/architektur/)
+- [Datei-Fallback](https://heiligerg.github.io/ae-raumklima-bootcamp/projekt/fallback-strategie/)
+- [API-Vertrag](https://heiligerg.github.io/ae-raumklima-bootcamp/projekt/api-vertrag/)
